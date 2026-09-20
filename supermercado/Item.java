@@ -1,17 +1,22 @@
-public class Item{
+public class Item {
 
-    private int qtdItem;
+    private Produto produto;
+    private int quantidade;
 
-    public Item(int qtdItem){
-        this.qtdItem = qtdItem;
+    public Item(Produto produto, int quantidade) {
+        this.produto = produto;
+        this.quantidade = quantidade;
     }
 
-    public Produto getProduto(){
+    public Produto getProduto() {
         return produto;
     }
 
-    public int getQuantidade(){
+    public int getQuantidade() {
         return quantidade;
     }
 
+    public double calcularSubtotal() {
+        return produto.getPreco() * quantidade;
+    }
 }
