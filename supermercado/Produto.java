@@ -24,4 +24,8 @@ public class Produto{
         return qtdEstoque;
     }
 
+    public void darBaixaEstoque(int qtd) {
+        this.qtdEstoque -= qtd;
+    }
+
 }
