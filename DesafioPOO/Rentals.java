@@ -1,49 +1,49 @@
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 
-public class Rentals implements Rentables {
+public class Rentals implements Rentables, Serializable {
+    private List<Rental> rentals;
 
-    public List<Rental> rentalsList;
-
-    public Rentals(){
-        this.rentalsList = new ArrayList<>();
+    public Rentals() {
+        this.rentals = new ArrayList<>();
     }
 
-    @Override 
-    public String newRental(int id, int time, boolean haslesson) throws InvalidEquipmentException{
-        this.id = id;
-        this.time = time;
-        this.haslesson = haslesson;
-        return "Rental ID: " + id + "\nTime: " + time + "\nTem aulas: " + haslesson;
+    @Override
+    public String newRental(int id, int time, boolean hasLesson) throws InvalidEquipmentException {
+        Equipment equip = hasLesson
+                ? new EquipmentWithLesson(id)
+                : new EquipmentWithoutLesson(id);
+
+        Rental rental = new Rental(time, equip);
+        rentals.add(rental);
+        return rental.toString();
     }
 
-    @Override 
-    public void saveToFile(String filename){
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
-        writer.write(listAll());
-    } catch (IOException e) {
-        System.out.println("Erro ao salvar arquivo: " + e.getMessage());
-        }
-    }
-    
-    @Override 
-    public String listAll(){
-        for(Rentals rental : rentalsList){
-            System.out.println(rental);
-        }
-        if(rentalsList.isEmpty()){
-            return "Lista vazia.";
-        }else{
-            return "Toda lista impressa.";
+    @Override
+    public void saveToFile(String name) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(name))) {
+            oos.writeObject(this);
         }
     }
 
     @Override
-    public int size(){
-        return rentalsList.size();
+    public String listAll() {
+        if (rentals.isEmpty()) {
+            return "Nenhuma locação registada.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Rental r : rentals) {
+            sb.append(r.toString()).append(System.lineSeparator());
+        }
+        return sb.toString();
     }
 
+    @Override
+    public int size() {
+        return rentals.size();
+    }
 }
