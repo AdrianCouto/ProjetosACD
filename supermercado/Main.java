@@ -96,7 +96,7 @@ public class Main {
                         System.out.println("Cliente: " + novoPedido.getCliente().getNome());
                         System.out.printf("Total do Pedido: R$ %.2f\n", novoPedido.calcularTotal());
 
-                        System.out.println("\nFormas de pagamento dispoíveis:");
+                        System.out.println("\nFormas de pagamento disponíveis:");
                         for (TipoPagamento tp : TipoPagamento.values()) {
                             System.out.println("- " + tp);
                         }
